@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Marketplace - Kisii University</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Listings background carousel (soft, blurred background images) */
+        .listings-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listings-bg-carousel {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none; /* allow clicks through */
+        }
+
+        .listings-bg-carousel .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* show images clearly for visual impact */
+            filter: none;
+            transform: none;
+            opacity: 1;
+        }
+
+        .listings-content {
+            position: relative;
+            z-index: 2; /* above carousel */
+        }
+
+        /* Reduce visual competition from badges and cards */
+        .card.item-card { background: rgba(255,255,255,0.92); }
+
+        /* Make the price/amount clearly visible regardless of background */
+        .card.item-card .h5.fw-bold {
+            display: inline-block;
+            background: rgba(255,255,255,0.95); /* light pill behind amount */
+            color: #0b1220 !important; /* high-contrast text */
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        /* Ensure Recent Listings title and controls are visible on dark/black backgrounds */
+        .listings-section h2,
+        .listings-section .fw-bold {
+            color: #ffffff !important;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        }
+
+        .listings-section .btn-outline-primary {
+            color: #ffffff !important;
+            border-color: rgba(255,255,255,0.65) !important;
+            background: transparent !important;
+        }
+    </style>
+    <style>
+        /* Hero typography & single-color theme (no color splash) */
+        .hero-section .display-4 {
+            font-size: 3.75rem; /* larger heading */
+            line-height: 1.05;
+            color: #1f2937 !important; /* single neutral color */
+            font-weight: 800;
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem; /* larger lead text */
+            color: #374151 !important;
+            opacity: 0.95;
+        }
+            /* Paragraph font sizing */
+            p {
+                font-size: 1.05rem;
+                line-height: 1.6;
+            }
+
+            .hero-section p {
+                font-size: 1.15rem;
+            }
+
+        /* Buttons inside hero use the same single accent color */
+        .hero-section .btn-primary {
+            background-color: #1f2937 !important;
+            border-color: #1f2937 !important;
+            color: #fff !important;
+        }
+
+        .hero-section .btn-outline-primary {
+            color: #1f2937 !important;
+            border-color: #1f2937 !important;
+            background: transparent !important;
+        }
+
+        /* Make sure icons in hero match color and don't add extra color */
+        .hero-section .bi {
+            color: inherit !important;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 767px) {
+            .hero-section .display-4 { font-size: 2.25rem; }
+            .hero-section .lead { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #f8f9fa;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-shop"></i> Campus Marketplace
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center w-100">
+                    <li class="nav-item">
+                        <a class="nav-link active text-dark" href="index.html">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#listings">
+                            <i class="bi bi-grid"></i> Browse Items
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="add_item.html">
+                            <i class="bi bi-plus-circle"></i> Add Item
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="my_items.html">
+                            <i class="bi bi-bag"></i> My Items
+                        </a>
+                    </li>
+                    <li class="nav-item ms-auto">
+                        <a class="nav-link text-dark" href="login.html">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-light text-primary ms-2 px-3" href="register.html">
+                            Sign Up
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-light py-5 position-relative" style="overflow: hidden;">
+        <!-- Background Image of University Students Trading -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+            <img src="assets/images/shop.jpg" alt="University Students Trading" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.35;">
+        </div>
+        <div class="container position-relative" style="z-index: 1;">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-primary mb-3">
+                        Buy & Sell Within Campus
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        The trusted marketplace for Kisii University students. Find affordable textbooks, electronics, furniture, and services from your fellow students.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="register.html" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-plus"></i> Get Started
+                        </a>
+                        <a href="#listings" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-search"></i> Browse Items
+                        </a>
+                    </div>
+                    
+                    <!-- Statistics -->
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">500+</h3>
+                            <p class="text-muted small">Active Users</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">1,200+</h3>
+                            <p class="text-muted small">Items Listed</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">800+</h3>
+                            <p class="text-muted small">Successful Deals</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Categories Section -->
+    <section class="search-section py-4 bg-white shadow-sm">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search for items, textbooks, electronics...">
+                        <button class="btn btn-primary px-4" type="button">Search</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 mt-3 mt-lg-0">
+                    <select class="form-select form-select-lg">
+                        <option selected>All Categories</option>
+                        <option value="1">Books & Notes</option>
+                        <option value="2">Electronics</option>
+                        <option value="3">Furniture</option>
+                        <option value="4">Clothing</option>
+                        <option value="5">Services</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="categories-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Browse by Category</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-book fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Books</p>
+                        <small class="text-muted">234 items</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-laptop fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Electronics</p>
+                        <small class="text-muted">156 items</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-house fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Furniture</p>
+                        <small class="text-muted">89 items</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-bag fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Clothing</p>
+                        <small class="text-muted">178 items</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-tools fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Services</p>
+                        <small class="text-muted">67 items</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="category-card text-center p-3 bg-light rounded shadow-sm">
+                        <i class="bi bi-three-dots fs-1 text-primary"></i>
+                        <p class="mt-2 mb-0 fw-semibold">More</p>
+                        <small class="text-muted">View all</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings Section -->
+    <section id="listings" class="listings-section py-5 bg-light">
+        <!-- Background carousel for listings (soft/blurred) -->
+        <div class="listings-bg-carousel">
+            <div id="listingsBgCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner" style="height:100%; min-height:360px;">
+                    <div class="carousel-item active">
+                        <img src="assets/images/carousel1.jpg" alt="Background 1" style="height:100%;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/carousel2.jpg" alt="Background 2" style="height:100%;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/images/carousel3.jpg" alt="Background 3" style="height:100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listings-content">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Recent Listings</h2>
+                <a href="#" class="btn btn-outline-primary">View All <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Item Card 1 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card item-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img src="assets/images/laptop.jpg" class="card-img-top" alt="MacBook Pro" style="height: 200px; object-fit: cover;">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">New</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">MacBook Pro 2020</h5>
+                            <p class="card-text text-muted small">Excellent condition, barely used. Comes with charger...</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0 fw-bold">KSh 75,000</span>
+                                <span class="badge bg-info">Electronics</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person-circle"></i> John Doe
+                                </small>
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> Main Campus
+                                </small>
+                            </div>
+                            <a href="item_detail.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Card 2 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card item-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img src="assets/images/textbook.jpg" class="card-img-top" alt="Engineering Textbooks" style="height: 200px; object-fit: cover;">
+                            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">Used</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Engineering Textbooks</h5>
+                            <p class="card-text text-muted small">Complete set of Year 2 engineering books...</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0 fw-bold">KSh 5,000</span>
+                                <span class="badge bg-info">Books</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person-circle"></i> Jane Smith
+                                </small>
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> Block A
+                                </small>
+                            </div>
+                            <a href="item_detail.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Card 3 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card item-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img src="assets/images/furniture.jpg" class="card-img-top" alt="Study Desk" style="height: 200px; object-fit: cover;">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Wooden Study Desk</h5>
+                            <p class="card-text text-muted small">Sturdy desk perfect for studying. Good condition...</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0 fw-bold">KSh 3,500</span>
+                                <span class="badge bg-info">Furniture</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person-circle"></i> Mike Johnson
+                                </small>
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> Hostels
+                                </small>
+                            </div>
+                            <a href="item_detail.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Card 4 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card item-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img src="assets/images/phone.jpg" class="card-img-top" alt="iPhone 12" style="height: 200px; object-fit: cover;">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">New</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">iPhone 12 Pro</h5>
+                            <p class="card-text text-muted small">128GB, excellent battery life, no scratches...</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0 fw-bold">KSh 55,000</span>
+                                <span class="badge bg-info">Electronics</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person-circle"></i> Sarah Lee
+                                </small>
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> Library Area
+                                </small>
+                            </div>
+                            <a href="item_detail.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="icon-circle bg-primary text-white mx-auto mb-3">
+                        <i class="bi bi-person-plus fs-2"></i>
+                    </div>
+                    <h4>1. Create Account</h4>
+                    <p class="text-muted">Sign up with your email to join the marketplace</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="icon-circle bg-primary text-white mx-auto mb-3">
+                        <i class="bi bi-camera fs-2"></i>
+                    </div>
+                    <h4>2. List Your Items</h4>
+                    <p class="text-muted">Post items you want to sell with photos and descriptions</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="icon-circle bg-primary text-white mx-auto mb-3">
+                        <i class="bi bi-currency-exchange fs-2"></i>
+                    </div>
+                    <h4>3. Connect & Trade</h4>
+                    <p class="text-muted">Chat with buyers/sellers and complete your transaction safely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<footer class="bg-dark text-white py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-shop"></i> Campus Marketplace
+                </h6>
+                <p class="text-secondary mb-3">The trusted peer-to-peer marketplace for Kisii University students. Buy, sell, and exchange with confidence.</p>
+                <div class="social-links">
+                    <a href="#" class="text-secondary me-2"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#" class="text-secondary me-2"><i class="bi bi-twitter fs-5"></i></a>
+                    <a href="#" class="text-secondary me-2"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-whatsapp fs-5"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-2 col-6 mb-4">
+                <h6 class="fw-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-secondary text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Browse Items</a></li>
+                    <li><a href="add_item.html" class="text-secondary text-decoration-none">Sell Item</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">About Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-2 col-6 mb-4">
+                <h6 class="fw-bold mb-3">Categories</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-secondary text-decoration-none">Books</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Electronics</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Furniture</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Services</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-2 col-6 mb-4">
+                <h6 class="fw-bold mb-3">Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-secondary text-decoration-none">Help Center</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Safety Tips</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Report Item</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-2 col-6 mb-4">
+                <h6 class="fw-bold mb-3">Legal</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-secondary text-decoration-none">Terms of Use</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <hr class="border-secondary opacity-25">
+        
+        <div class="text-center text-secondary">
+            <p class="mb-0">&copy; 2025 Campus Marketplace - Kisii University. All rights reserved.</p>
+            <p class="small mb-0 mt-1">Made with <i class="bi bi-heart-fill text-danger"></i> for students</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
